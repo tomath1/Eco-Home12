@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Home - Smart Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #22c55e; --dark: #166534; --bg: #f8fafc; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); margin: 0; padding-bottom: 80px; }
+        
+        header { background: var(--dark); color: white; padding: 15px; text-align: center; border-radius: 0 0 20px 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .logo-container img { width: 80px; height: auto; border-radius: 12px; background: white; padding: 5px; margin-bottom: 8px; }
+        
+        .screen { display: none; padding: 15px; animation: fadeIn 0.3s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 12px; border-right: 5px solid var(--primary); }
+        .card h4 { margin: 0 0 5px 0; color: var(--dark); }
+        .card p { margin: 0; font-size: 13px; color: #555; }
+        
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button:active { transform: scale(0.98); }
+        
+        .nav-bar { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #eee; z-index: 1000; }
+        .nav-item { color: #64748b; text-align: center; font-size: 10px; cursor: pointer; flex: 1; }
+        .nav-item.active { color: var(--primary); font-weight: bold; }
+        .nav-item i { font-size: 20px; display: block; margin-bottom: 3px; }
+
+        .points-badge { background: #dcfce7; color: var(--dark); padding: 10px; border-radius: 15px; font-weight: bold; text-align: center; margin-bottom: 15px; border: 1px dashed var(--primary); }
+        .reward-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .reward-card { background: white; padding: 10px; border-radius: 10px; text-align: center; border: 1px solid #eee; box-shadow: 0 2px 4px rgba(0,0,0,0.03); }
+        .reward-card h5 { margin: 5px 0; font-size: 14px; }
+        .reward-card p { font-size: 11px; color: var(--primary); font-weight: bold; margin-bottom: 8px; }
+        .reward-card button { padding: 5px; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="EcoHome.png" alt="Eco Home Logo">
+    </div>
+    <h3 style="margin:0">Eco Home 🌿</h3>
+    <div id="userDisplayName" style="font-size: 12px; opacity: 0.9;">مرحباً بك في فندقك الأخضر</div>
+</header>
+
+<div id="tab1" class="screen active">
+    <div class="card">
+        <h3>تسجيل الدخول</h3>
+        <input type="text" id="guestName" placeholder="اسم النزيل">
+        <input type="number" id="roomNum" placeholder="رقم الغرفة">
+        <button onclick="login()">دخول</button>
+    </div>
+</div>
+
+<div id="tab2" class="screen">
+    <h3 style="text-align: center;">15 ممارسة بيئية ذكية 🌍</h3>
+    <div style="height: 400px; overflow-y: auto;">
+        <div class="card"><h4>1. توفير المناشف</h4><p>عدم تغيير المناشف يومياً (10 نقاط)</p></div>
+        <div class="card"><h4>2. ترشيد الكهرباء</h4><p>فصل كارت الغرفة عند الخروج (15 نقطة)</p></div>
+        <div class="card"><h4>3. تكييف ذكي</h4><p>ضبط التكييف على 24 درجة (10 نقاط)</p></div>
+        <div class="card"><h4>4. الإضاءة الطبيعية</h4><p>فتح الستائر نهاراً (5 نقاط)</p></div>
+        <div class="card"><h4>5. لا للبلاستيك</h4><p>رفض أدوات المائدة البلاستيكية (10 نقاط)</p></div>
+        <div class="card"><h4>6. فرز النفايات</h4><p>وضع الورق في السلة المخصصة (5 نقاط)</p></div>
+        <div class="card"><h4>7. دش سريع</h4><p>الاستحمام في أقل من 5 دقائق (20 نقطة)</p></div>
+        <div class="card"><h4>8. الستائر الحرارية</h4><p>غلق الستائر وقت الشمس القوية (5 نقاط)</p></div>
+        <div class="card"><h4>9. طبق نظيف</h4><p>عدم ترك بقايا طعام (10 نقاط)</p></div>
+        <div class="card"><h4>10. استخدام السلم</h4><p>تجنب المصعد للأدوار القريبة (5 نقاط)</p></div>
+        <div class="card"><h4>11. توفير الصابون</h4><p>استخدام الموزعات القابلة للتعبئة (5 نقاط)</p></div>
+        <div class="card"><h4>12. غلق الصنبور</h4><p>غلق المياه أثناء غسل الأسنان (10 نقاط)</p></div>
+        <div class="card"><h4>13. طلب رقمي</h4><p>استخدام الأبلكيشن بدل الورق (5 نقاط)</p></div>
+        <div class="card"><h4>14. تقليل الغسيل</h4><p>عدم تغيير أغطية السرير يومياً (20 نقاط)</p></div>
+        <div class="card"><h4>15. المشي المستدام</h4><p>استخدام دراجة الفندق بدل التاكسي (15 نقطة)</p></div>
+    </div>
+</div>
+
+<div id="tab3" class="screen">
+    <div class="card">
+        <h3>أكد عملك البيئي</h3>
+        <select id="actionType">
+            <option value="10">توفير مناشف (10)</option>
+            <option value="15">فصل الكارت (15)</option>
+            <option value="10">ضبط التكييف (10)</option>
+            <option value="20">دش سريع (20)</option>
+            <option value="10">طبق نظيف (10)</option>
+            <option value="5">فرز نفايات (5)</option>
+            <option value="5">استخدام السلم (5)</option>
+            <option value="20">تقليل غسيل السرير (20)</option>
+        </select>
+        <button onclick="submitAction()">إرسال النقاط</button>
+    </div>
+</div>
+
+<div id="tab4" class="screen">
+    <div class="points-badge">رصيدك: <span id="currentPoints">0</span> نقطة</div>
+    <div class="reward-grid" style="height: 400px; overflow-y: auto; padding-bottom: 20px;">
+        <div class="reward-card"><h5>قهوة خضراء</h5><p>30 ن</p><button onclick="redeem(30)">طلب</button></div>
+        <div class="reward-card"><h5>عصير عضوي</h5><p>40 ن</p><button onclick="redeem(40)">طلب</button></div>
+        <div class="reward-card"><h5>خروج متأخر</h5><p>100 ن</p><button onclick="redeem(100)">طلب</button></div>
+        <div class="reward-card"><h5>جلسة سبا</h5><p>200 ن</p><button onclick="redeem(200)">طلب</button></div>
+        <div class="reward-card"><h5>طبق فاكهة</h5><p>50 ن</p><button onclick="redeem(50)">طلب</button></div>
+        <div class="reward-card"><h5>واي فاي VIP</h5><p>60 ن</p><button onclick="redeem(60)">طلب</button></div>
+        <div class="reward-card"><h5>إفطار مجاني</h5><p>150 ن</p><button onclick="redeem(150)">طلب</button></div>
+        <div class="reward-card"><h5>خصم عشاء</h5><p>120 ن</p><button onclick="redeem(120)">طلب</button></div>
+        <div class="reward-card"><h5>مظلة شمسية</h5><p>25 ن</p><button onclick="redeem(25)">طلب</button></div>
+        <div class="reward-card"><h5>غسيل سيارة</h5><p>80 ن</p><button onclick="redeem(80)">طلب</button></div>
+        <div class="reward-card"><h5>ترقية غرفة</h5><p>500 ن</p><button onclick="redeem(500)">طلب</button></div>
+        <div class="reward-card"><h5>تحلية مجانية</h5><p>45 ن</p><button onclick="redeem(45)">طلب</button></div>
+        <div class="reward-card"><h5>زجاجة مياه زجاج</h5><p>20 ن</p><button onclick="redeem(20)">طلب</button></div>
+        <div class="reward-card"><h5>دراجة ليوم</h5><p>70 ن</p><button onclick="redeem(70)">طلب</button></div>
+        <div class="reward-card"><h5>هدية صديقة للبيئة</h5><p>90 ن</p><button onclick="redeem(90)">طلب</button></div>
+    </div>
+</div>
+
+<div id="tab5" class="screen">
+    <div class="card" style="text-align: center;">
+        <i class="fas fa-seedling" style="font-size: 50px; color: var(--primary);"></i>
+        <h3>أنت بطل بيئي!</h3>
+        <p>بفضلك وفرنا اليوم:</p>
+        <h2 id="waterSaved" style="color:var(--dark)">0 لتر مياه</h2>
+        <p>وقللت كربون بمقدار:</p>
+        <h2 id="co2Saved" style="color:var(--dark)">0 جرام</h2>
+    </div>
+</div>
+
+<nav class="nav-bar">
+    <div class="nav-item active" onclick="showTab(1, this)"><i class="fas fa-home"></i>دخول</div>
+    <div class="nav-item" onclick="showTab(2, this)"><i class="fas fa-list-check"></i>المهام</div>
+    <div class="nav-item" onclick="showTab(3, this)"><i class="fas fa-plus-circle"></i>إرسال</div>
+    <div class="nav-item" onclick="showTab(4, this)"><i class="fas fa-gift"></i>هدايا</div>
+    <div class="nav-item" onclick="showTab(5, this)"><i class="fas fa-chart-line"></i>أثري</div>
+</nav>
+
+<script>
+    let totalPoints = 0;
+    function showTab(t, el) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.getElementById('tab' + t).classList.add('active');
+        el.classList.add('active');
+    }
+    function login() {
+        let n = document.getElementById('guestName').value;
+        if(n) { 
+            document.getElementById('userDisplayName').innerText = "النزيل: " + n; 
+            showTab(2, document.querySelectorAll('.nav-item')[1]); 
+        } else { alert("اكتب اسمك يا بطل!"); }
+    }
+    function submitAction() {
+        let p = parseInt(document.getElementById('actionType').value);
+        totalPoints += p;
+        document.getElementById('currentPoints').innerText = totalPoints;
+        document.getElementById('waterSaved').innerText = (totalPoints * 2.5).toFixed(1) + " لتر";
+        document.getElementById('co2Saved').innerText = (totalPoints * 12) + " جرام";
+        alert("تمت إضافة " + p + " نقطة لرصيدك! شكراً لك.");
+    }
+    function redeem(c) {
+        if(totalPoints >= c) { 
+            totalPoints -= c; 
+            document.getElementById('currentPoints').innerText = totalPoints; 
+            alert("تم استبدال المكافأة بنجاح!"); 
+        } else { alert("نقاطك لا تكفي، استمر في الحفاظ على البيئة!"); }
+    }
+</script>
+</body>
+</html>
